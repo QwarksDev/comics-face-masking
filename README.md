@@ -125,6 +125,7 @@ repository_ and set:
 | Root directory    | `/`                   |
 | Production branch | `main`                |
 
+The site is served at `https://mask.qwarks.dev` (`routes` in `wrangler.jsonc`).
 Or deploy from the terminal with `npm run deploy` (after `npx wrangler login`).
 `npm run preview:worker` runs the production build with the relay locally.
 
