@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && tsc -p worker && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc",
-    "lint": "eslint ."
+    "typecheck": "tsc && tsc -p worker",
+    "lint": "eslint .",
+    "preview:worker": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.1.0",
@@ -17,6 +19,7 @@
     "react-webcam": "^7.2.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
@@ -28,7 +31,8 @@
     "globals": "^17.13.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.1",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "wrangler": "^4.176.1"
   },
   "allowScripts": {
     "fsevents": false

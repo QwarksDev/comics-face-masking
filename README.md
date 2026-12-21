@@ -22,7 +22,9 @@ src/
   debug/schema.ts          debug panel controls (ranges/steps per setting)
   tracking/                face landmarker setup, stable face slots (FaceTracker), connection sets
   hooks/                   useFaceLandmarker, useRenderLoop, useRemoteCommand
-  remote/protocol.ts       remote control commands shared by server and page
+  remote/protocol.ts       remote control commands shared by servers and page
+  remote/connection.ts     generic connection, picks the first one available
+  remote/connections/      dev server and Cloudflare relay implementations
   remote/sync.ts           settings sync between the control page and outputs
   components/EffectsView/  hidden webcam + output canvas
   components/ControlPage/  ?control page driving the OBS output
@@ -35,6 +37,8 @@ src/
     passes/                one folder per effect, GLSL in *.frag.ts / *.vert.ts
 plugins/
   remoteControl.ts         dev-server endpoint relaying remote commands to the page
+worker/
+  index.ts                 Cloudflare Worker: per-room relay for the deployed site
 ```
 
 ## Tuning settings
@@ -86,7 +90,11 @@ open output pages (the OBS source included):
 - opening the control page pulls the current settings from OBS, and reloading
   the OBS source pulls them back from the control page.
 
-Like remote control, this needs `npm run dev`.
+Locally this goes through `npm run dev`. On the deployed site, add the same
+`room=<name>` to both URLs (e.g. `?output&room=my-secret-room` in OBS and
+`?control&room=my-secret-room` in the browser): pages sharing a room talk
+through a Cloudflare relay, and anyone knowing the room name can drive it, so
+pick something hard to guess.
 
 ## Remote control (Stream Deck)
 
@@ -100,8 +108,28 @@ the page, OBS browser source included:
 | `next-preset` / `previous-preset`      | cycle through presets                    |
 
 On a Stream Deck, use **System → Website** with one of these URLs and tick
-**GET request in background**. Only available with `npm run dev`, not with
-`vite preview` or a production build.
+**GET request in background**. On the deployed site the room goes first:
+`https://<site>/remote/<room>/zoom`. Neither works with `vite preview`.
+
+## Deploying (Cloudflare Workers)
+
+The site deploys as a Worker (`wrangler.jsonc`) that serves `dist/` and runs
+the remote relay in `worker/`: one Durable Object per room, forwarding commands
+between its pages. In Cloudflare, go to _Workers & Pages → Create → Import a
+repository_ and set:
+
+| Setting           | Value                 |
+| ----------------- | --------------------- |
+| Build command     | `npm run build`       |
+| Deploy command    | `npx wrangler deploy` |
+| Root directory    | `/`                   |
+| Production branch | `main`                |
+
+Or deploy from the terminal with `npm run deploy` (after `npx wrangler login`).
+`npm run preview:worker` runs the production build with the relay locally.
+
+The Node version is pinned by `.node-version`, and `public/_headers` caches
+the hashed files in `/assets/` forever. Everything fits the free plan.
 
 ## Writing a pass
 

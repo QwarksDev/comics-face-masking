@@ -1,13 +1,14 @@
 import { activePreset, applyConfig, config } from "../effects/config";
 import { hasQueryFlag } from "../utils/dom";
-import { REMOTE_EVENT, type PageRole, type RemoteCommand } from "./protocol";
+import type { PageRole, RemoteCommand } from "./protocol";
+import { REMOTE } from "./connection";
 
 export const PAGE_ROLE: PageRole = hasQueryFlag("control")
   ? "control"
   : "output";
 
 export function sendRemoteCommand(command: RemoteCommand) {
-  import.meta.hot?.send(REMOTE_EVENT, command);
+  REMOTE.send(command);
 }
 
 export function broadcastConfig() {
