@@ -32,7 +32,6 @@ export class Renderer {
   private readonly emptyVao: WebGLVertexArrayObject | null;
   private readonly copyProgram: WebGLProgram;
   private readonly presentProgram: WebGLProgram;
-  private readonly presentView: WebGLUniformLocation | null;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const gl = (this.gl = createContext(canvas));
@@ -52,7 +51,6 @@ export class Renderer {
       gl.getUniformLocation(this.presentProgram, "u_input"),
       UNIT.input,
     );
-    this.presentView = gl.getUniformLocation(this.presentProgram, "u_view");
   }
 
   setFaces(slots: readonly (SlotFace | null)[]) {
@@ -84,6 +82,7 @@ export class Renderer {
     const frame: Frame = {
       resolution: [width, height],
       time,
+      view,
       faces: this.landmarks.active,
       input: null,
       output: src.framebuffer,
@@ -101,7 +100,7 @@ export class Renderer {
       gl.bindVertexArray(this.emptyVao);
     }
 
-    this.present(src, view);
+    this.present(src);
   }
 
   dispose() {
@@ -152,13 +151,12 @@ export class Renderer {
     gl.disable(gl.BLEND);
   }
 
-  private present(target: RenderTarget, view: Vec4) {
+  private present(target: RenderTarget) {
     const gl = this.gl;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.activeTexture(gl.TEXTURE0 + UNIT.input);
     gl.bindTexture(gl.TEXTURE_2D, target.texture);
     gl.useProgram(this.presentProgram);
-    gl.uniform4fv(this.presentView, view);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

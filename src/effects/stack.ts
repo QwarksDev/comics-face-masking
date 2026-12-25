@@ -4,6 +4,7 @@ import {
   faceBlurPass,
   landmarkLinesPass,
   posterizePass,
+  zoomPass,
 } from "../gl/passes";
 import type { Pass } from "../gl/types";
 import { FACE_CONTOURS, FACE_OVAL, IRISES } from "../tracking/connections";
@@ -29,4 +30,5 @@ export const EFFECT_STACK: readonly Pass[] = [
   toggleable(config.irisLines, landmarkLinesPass(IRISES, config.irisLines)),
   toggleable(config.cartoonEyes, cartoonEyesPass(config.cartoonEyes)),
   toggleable(config.cartoonMouth, cartoonMouthPass(config.cartoonMouth)),
+  zoomPass(),
 ];

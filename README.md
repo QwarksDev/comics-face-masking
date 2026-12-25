@@ -48,7 +48,9 @@ preset named after the file; `default.json` is loaded at startup. Press `D` (or
 open the page with `?debug`) to show the debug panel:
 
 - **Preset** switches between the files; editing anything switches it to _Custom_.
-- Every pass can be toggled and all of its parameters edited live; the ↺ button
+- **Zoom → Strength** is the face size relative to the image when zoomed (1 fills
+  it); the zoom itself is toggled with `Z`, not saved in presets.
+- Every other pass can be toggled and all of its parameters edited live; the ↺ button
   next to a setting restores its `default.json` value.
 - **Export** downloads the current settings (`<preset>.json` or `custom.json`);
   drop the file into `src/config/effects/` to add or update a preset.
@@ -138,6 +140,8 @@ A `Pass` has `create(gl)` returning a `draw(frame)` function, compiled once.
 
 - Regular passes read `frame.input` and draw into `frame.output`.
 - `overlay: true` passes blend directly onto the current image (no input).
+- `zoomPass()` applies the face zoom: `landmark()` and `video()` don't line up
+  with the image anymore after it, so passes using them must come before.
 - Multi-step passes can use `frame.scratch(key, scale)` for intermediate targets.
 
 The quickest way is `shaderPass(glsl, uniforms)`; see `shaders/passHeader.ts` for

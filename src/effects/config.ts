@@ -1,3 +1,4 @@
+import { ZOOM_DEFAULTS, type ZoomParams } from "../config/zoom";
 import {
   CARTOON_EYES_DEFAULTS,
   CARTOON_MOUTH_DEFAULTS,
@@ -23,6 +24,7 @@ export interface EffectsConfig {
   irisLines: Toggle & LandmarkLinesParams;
   cartoonEyes: Toggle & CartoonEyesParams;
   cartoonMouth: Toggle & CartoonMouthParams;
+  zoom: ZoomParams;
 }
 
 export type SectionName = keyof EffectsConfig;
@@ -34,6 +36,7 @@ const DEFAULTS: EffectsConfig = {
   irisLines: { enabled: false, ...LANDMARK_LINES_DEFAULTS },
   cartoonEyes: { enabled: true, ...CARTOON_EYES_DEFAULTS },
   cartoonMouth: { enabled: true, ...CARTOON_MOUTH_DEFAULTS },
+  zoom: { ...ZOOM_DEFAULTS },
 };
 
 const FILES = import.meta.glob<unknown>("../config/effects/*.json", {

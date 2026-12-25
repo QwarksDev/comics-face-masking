@@ -22,3 +22,4 @@ export type { LandmarkLinesParams } from "./landmarkLines/landmarkLinesPass";
 export { POSTERIZE_DEFAULTS, posterizePass } from "./posterize/posterizePass";
 export type { PosterizeParams } from "./posterize/posterizePass";
 export { shaderPass } from "./shaderPass";
+export { zoomPass } from "./zoom/zoomPass";

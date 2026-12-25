@@ -144,11 +144,13 @@ export function DebugPanel({
         return (
           <details key={section} className={styles.section}>
             <summary>
-              <input
-                type="checkbox"
-                checked={config[section].enabled}
-                onChange={(e) => update(section, "enabled", e.target.checked)}
-              />
+              {"enabled" in params && (
+                <input
+                  type="checkbox"
+                  checked={params.enabled as boolean}
+                  onChange={(e) => update(section, "enabled", e.target.checked)}
+                />
+              )}
               {label}
             </summary>
             {Object.entries(fields as Record<string, AnyControl>).map(

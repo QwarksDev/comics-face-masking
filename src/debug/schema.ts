@@ -120,4 +120,8 @@ export const DEBUG_SCHEMA: { [S in SectionName]: SectionSchema<S> } = {
       },
     },
   },
+  zoom: {
+    label: "Zoom",
+    fields: { strength: num(0.1, 2, 0.05) },
+  },
 };
