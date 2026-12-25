@@ -12,4 +12,5 @@
     "bindings": [{ "name": "REMOTE_ROOMS", "class_name": "RemoteRoom" }],
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RemoteRoom"] }],
+  "previews": {},
 }
