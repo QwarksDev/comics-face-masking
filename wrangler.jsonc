@@ -3,7 +3,13 @@
   "name": "comics-face-masking",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "mask.qwarks.dev", "custom_domain": true }],
+  "routes": [
+    {
+      "pattern": "mask.qwarks.dev",
+      "custom_domain": true,
+      "previews_enabled": true,
+    },
+  ],
   "assets": {
     "directory": "dist",
     "run_worker_first": ["/remote/*"],
@@ -13,4 +19,5 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RemoteRoom"] }],
   "previews": {},
+  "preview_urls": true,
 }
