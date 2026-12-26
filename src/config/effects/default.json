@@ -78,5 +78,14 @@
       "smile": 0.3,
       "frown": 0.12
     }
+  },
+  "kaleidoscope": {
+    "enabled": true,
+    "rings": 4,
+    "pointsPerRing": 12,
+    "ringSpacing": 0.25,
+    "rotation": 0,
+    "opacity": 1,
+    "debug": true
   }
 }
