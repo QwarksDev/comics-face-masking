@@ -1,23 +1,17 @@
-export const MAX_CENTERS = 64;
+export const MAX_FACETS = 64;
 
 export const VORONOI_GLSL = /* glsl */ `
-#define MAX_CENTERS ${MAX_CENTERS}
-uniform vec2 u_centers[MAX_CENTERS];
-uniform int u_centerCount;
+uniform vec2 u_facetCenters[${MAX_FACETS}];
+uniform int u_facetCount;
 
-float centerDistance(vec2 uv, int cell) {
-  return distance(uv * u_resolution, u_centers[cell] * u_resolution);
+vec2 positionFromCenter() {
+  return (v_uv - 0.5) * vec2(u_resolution.x / u_resolution.y, 1.0);
 }
 
-int voronoiCell(vec2 uv) {
+int nearestFacet(vec2 p) {
   int nearest = 0;
-  float nearestDistance = centerDistance(uv, 0);
-  for (int i = 1; i < u_centerCount; i++) {
-    float d = centerDistance(uv, i);
-    if (d < nearestDistance) {
-      nearest = i;
-      nearestDistance = d;
-    }
+  for (int i = 1; i < u_facetCount; i++) {
+    if (distance(p, u_facetCenters[i]) < distance(p, u_facetCenters[nearest])) nearest = i;
   }
   return nearest;
 }

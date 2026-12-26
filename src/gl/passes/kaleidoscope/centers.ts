@@ -1,37 +1,31 @@
 import type { Vec2 } from "../../types";
 
-export interface CenterLayout {
+export interface FacetLayout {
   rings: number;
-  pointsPerRing: number;
+  facetsPerRing: number;
   ringSpacing: number;
   rotation: number;
 }
 
-const SCREEN_CENTER: Vec2 = [0.5, 0.5];
+const RING_FALLOFF = 0.4;
 
-function ringCenters(
-  ring: number,
-  { pointsPerRing, ringSpacing, rotation }: CenterLayout,
-  aspect: number,
-): Vec2[] {
-  const radius = (ringSpacing * (1 - Math.pow(0.5, ring + 1))) / (1 - 0.5);
-  const brickOffset = (ring % 2) * 0.5;
-  const angleStep = (2 * Math.PI) / pointsPerRing;
-  return Array.from({ length: pointsPerRing }, (_, i) => {
-    const angle = (i + rotation + brickOffset) * angleStep;
-    return [
-      SCREEN_CENTER[0] + (Math.cos(angle) * radius) / aspect,
-      SCREEN_CENTER[1] + Math.sin(angle) * radius,
-    ];
-  });
-}
-
-export function generateCenters(
-  layout: CenterLayout,
-  [width, height]: Vec2,
-): Vec2[] {
-  const rings = Array.from({ length: layout.rings }, (_, ring) =>
-    ringCenters(ring, layout, width / height),
-  );
-  return [SCREEN_CENTER, ...rings.flat()];
+export function facetCenters({
+  rings,
+  facetsPerRing,
+  ringSpacing,
+  rotation,
+}: FacetLayout): Vec2[] {
+  const centers: Vec2[] = [[0, 0]];
+  let radius = 0;
+  let spacing = ringSpacing;
+  for (let ring = 0; ring < rings; ring++) {
+    radius += spacing;
+    spacing *= RING_FALLOFF;
+    const brickOffset = (ring % 2) * 0.5;
+    for (let i = 0; i < facetsPerRing; i++) {
+      const angle = ((i + rotation + brickOffset) * 2 * Math.PI) / facetsPerRing;
+      centers.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
+    }
+  }
+  return centers;
 }
