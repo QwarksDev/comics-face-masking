@@ -1,4 +1,4 @@
-import { ZOOM } from "../config/zoom";
+import { ZOOM, type ZoomParams } from "../config/zoom";
 import type { Vec4 } from "../gl/types";
 import type { TrackedFace } from "../tracking/FaceTracker";
 import { faceBox } from "../tracking/faceBox";
@@ -19,12 +19,12 @@ function lerp(from: number, to: number, t: number) {
   return from + (to - from) * t;
 }
 
-function framing(face: TrackedFace): View {
+function framing(face: TrackedFace, strength: number): View {
   const { cx, cy, size } = faceBox(face.landmarks);
   return {
     cx,
     cy,
-    scale: clamp(ZOOM.faceHeightRatio / size, 1, ZOOM.maxScale),
+    scale: clamp(strength / size, 1, ZOOM.maxScale),
   };
 }
 
@@ -41,6 +41,8 @@ export class FaceCamera {
   private view: View = FULL_VIEW;
   private lastUpdate: number | null = null;
 
+  constructor(private readonly params: ZoomParams) {}
+
   toggle() {
     if (this.slot !== null) {
       this.slot = null;
@@ -55,7 +57,7 @@ export class FaceCamera {
     const face = this.slot === null ? null : faces[this.slot];
     if (!face) this.slot = null;
 
-    const target = face ? framing(face) : FULL_VIEW;
+    const target = face ? framing(face, this.params.strength) : FULL_VIEW;
     const elapsed = this.lastUpdate === null ? 0 : now - this.lastUpdate;
     this.lastUpdate = now;
     const t = 1 - Math.exp(-elapsed / ZOOM.smoothingMs);

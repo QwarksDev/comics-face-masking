@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import Webcam from "react-webcam";
 import { FaceCamera } from "../../camera/FaceCamera";
 import { ZOOM } from "../../config/zoom";
+import { config } from "../../effects/config";
 import type { Pass } from "../../gl/types";
 import { useFaceLandmarker } from "../../hooks/useFaceLandmarker";
 import { useKeyPress } from "../../hooks/useKeyPress";
@@ -22,7 +23,7 @@ export function EffectsView({
   const webcamRef = useRef<Webcam>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const landmarker = useFaceLandmarker();
-  const [camera] = useState(() => new FaceCamera());
+  const [camera] = useState(() => new FaceCamera(config.zoom));
   const { constraints, error } = useVideoConstraints();
   const [mediaError, setMediaError] = useState<string | null>(null);
 

@@ -22,6 +22,7 @@ export interface ActiveFace {
 export interface Frame {
   resolution: Vec2;
   time: number;
+  view: Vec4;
   faces: readonly ActiveFace[];
   input: WebGLTexture | null;
   output: WebGLFramebuffer;
