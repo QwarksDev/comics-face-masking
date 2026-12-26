@@ -14,7 +14,7 @@ function ringCenters(
   { pointsPerRing, ringSpacing, rotation }: CenterLayout,
   aspect: number,
 ): Vec2[] {
-  const radius = (ringSpacing * (1 - Math.pow(0.75, ring + 1))) / (1 - 0.75);
+  const radius = (ringSpacing * (1 - Math.pow(0.5, ring + 1))) / (1 - 0.5);
   const brickOffset = (ring % 2) * 0.5;
   const angleStep = (2 * Math.PI) / pointsPerRing;
   return Array.from({ length: pointsPerRing }, (_, i) => {

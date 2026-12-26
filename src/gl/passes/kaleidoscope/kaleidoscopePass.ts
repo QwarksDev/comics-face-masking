@@ -11,9 +11,9 @@ export interface KaleidoscopeParams extends CenterLayout {
 }
 
 export const KALEIDOSCOPE_DEFAULTS: KaleidoscopeParams = {
-  rings: 2,
-  pointsPerRing: 12,
-  ringSpacing: 0.25,
+  rings: 3,
+  pointsPerRing: 8,
+  ringSpacing: 0.8,
   rotation: 0,
   opacity: 1,
   debug: false,
