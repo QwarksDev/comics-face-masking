@@ -9,7 +9,7 @@ import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useRemoteCommand } from "./hooks/useRemoteCommand";
 import type { RemoteCommand } from "./remote/protocol";
 import { PAGE_ROLE, requestConfig, runSyncCommand } from "./remote/sync";
-import { hasQueryFlag } from "./utils/dom";
+import { hasQueryFlag, queryParam } from "./utils/dom";
 
 const OUTPUT_MODE = hasQueryFlag("output");
 
@@ -21,6 +21,13 @@ function runCommand(command: RemoteCommand) {
 
 function EffectsPage() {
   const [debug, closeDebug] = useDebugToggle();
+
+  const preset = queryParam("preset");
+
+  useEffect(() => {
+    if (preset) applyPreset(preset);
+  }, [preset]);
+
   return (
     <main className={OUTPUT_MODE ? "app output" : "app"}>
       <EffectsView passes={EFFECT_STACK} showOriginal={debug} />
