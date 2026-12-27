@@ -6,6 +6,8 @@ import {
   type CartoonMouthParams,
   FACE_BLUR_DEFAULTS,
   type FaceBlurParams,
+  KALEIDOSCOPE_DEFAULTS,
+  type KaleidoscopeParams,
   LANDMARK_LINES_DEFAULTS,
   type LandmarkLinesParams,
   POSTERIZE_DEFAULTS,
@@ -25,6 +27,7 @@ export interface EffectsConfig {
   cartoonEyes: Toggle & CartoonEyesParams;
   cartoonMouth: Toggle & CartoonMouthParams;
   zoom: ZoomParams;
+  kaleidoscope: Toggle & KaleidoscopeParams;
 }
 
 export type SectionName = keyof EffectsConfig;
@@ -37,6 +40,7 @@ const DEFAULTS: EffectsConfig = {
   cartoonEyes: { enabled: true, ...CARTOON_EYES_DEFAULTS },
   cartoonMouth: { enabled: true, ...CARTOON_MOUTH_DEFAULTS },
   zoom: { ...ZOOM_DEFAULTS },
+  kaleidoscope: { enabled: false, ...KALEIDOSCOPE_DEFAULTS },
 };
 
 const FILES = import.meta.glob<unknown>("../config/effects/*.json", {

@@ -124,4 +124,17 @@ export const DEBUG_SCHEMA: { [S in SectionName]: SectionSchema<S> } = {
     label: "Zoom",
     fields: { strength: num(0.1, 2, 0.05) },
   },
+  kaleidoscope: {
+    label: "Kaleidoscope",
+    fields: {
+      rings: num(1, 4, 1),
+      facetsPerRing: num(1, 12, 1),
+      ringSpacing: num(0, 1, 0.01),
+      rotation: num(0, 1, 0.01),
+      opacity: num(0, 1, 0.01),
+      softness: num(0, 0.4, 0.01),
+      dispersion: num(0, 0.5, 0.01),
+      debug: bool,
+    },
+  },
 };

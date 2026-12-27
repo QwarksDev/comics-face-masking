@@ -2,6 +2,7 @@ import {
   cartoonEyesPass,
   cartoonMouthPass,
   faceBlurPass,
+  kaleidoscopePass,
   landmarkLinesPass,
   posterizePass,
   zoomPass,
@@ -31,4 +32,5 @@ export const EFFECT_STACK: readonly Pass[] = [
   toggleable(config.cartoonEyes, cartoonEyesPass(config.cartoonEyes)),
   toggleable(config.cartoonMouth, cartoonMouthPass(config.cartoonMouth)),
   zoomPass(),
+  toggleable(config.kaleidoscope, kaleidoscopePass(config.kaleidoscope)),
 ];

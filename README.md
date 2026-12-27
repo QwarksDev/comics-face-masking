@@ -146,3 +146,8 @@ A `Pass` has `create(gl)` returning a `draw(frame)` function, compiled once.
 
 The quickest way is `shaderPass(glsl, uniforms)`; see `shaders/passHeader.ts` for
 what's in scope (`u_input`, `video(uv)`, `landmark(i, face)`, `u_time`, ...).
+
+## Kaleidoscope
+
+The kaleidoscope pass imitates a glass prism filter screwed onto the lens. A
+standalone, commented version is on [Shadertoy](https://www.shadertoy.com/view/NclBD2).

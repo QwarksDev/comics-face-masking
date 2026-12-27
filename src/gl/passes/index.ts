@@ -15,6 +15,11 @@ export type { PoseThresholds } from "./cartoonMouth/poses";
 export { FACE_BLUR_DEFAULTS, faceBlurPass } from "./faceBlur/faceBlurPass";
 export type { FaceBlurParams } from "./faceBlur/faceBlurPass";
 export {
+  KALEIDOSCOPE_DEFAULTS,
+  kaleidoscopePass,
+} from "./kaleidoscope/kaleidoscopePass";
+export type { KaleidoscopeParams } from "./kaleidoscope/kaleidoscopePass";
+export {
   LANDMARK_LINES_DEFAULTS,
   landmarkLinesPass,
 } from "./landmarkLines/landmarkLinesPass";
