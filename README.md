@@ -17,6 +17,7 @@ src/
   App.tsx                  page layout
   effects/stack.ts         the effect stack: add, remove, reorder passes here
   effects/config.ts        live pass settings and presets from config/effects/
+  effects/urlPreset.ts     startup preset from the page URL
   config/                  camera constraints, MediaPipe model/runtime URLs
   config/effects/          effect presets (default.json + any others)
   debug/schema.ts          debug panel controls (ranges/steps per setting)
@@ -62,6 +63,12 @@ open the page with `?debug`) to show the debug panel:
 
 A preset file only needs the values it changes; anything missing falls back to
 the pass's built-in defaults.
+
+Add `preset=<name>` to the URL to start on a preset, e.g.
+`http://localhost:5173/?output&preset=round-eyes`. It works on the output and
+the control page, and is sent to the other one, so both show the same settings.
+Reloading the page goes back to that preset. If the name doesn't exist, the page
+shows an error listing the available presets and syncs its settings as usual.
 
 ## Using it as a webcam (OBS)
 

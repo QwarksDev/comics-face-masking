@@ -6,12 +6,18 @@ import { DebugPanel } from "./components/DebugPanel/DebugPanel";
 import { EffectsView } from "./components/EffectsView/EffectsView";
 import { applyPreset, cyclePreset } from "./effects/config";
 import { EFFECT_STACK } from "./effects/stack";
+import { URL_PRESET, URL_PRESET_ERROR } from "./effects/urlPreset";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useRemoteCommand } from "./hooks/useRemoteCommand";
 import { useVideoConstraints } from "./hooks/useVideoConstraints";
 import type { RemoteCommand } from "./remote/protocol";
-import { PAGE_ROLE, requestConfig, runSyncCommand } from "./remote/sync";
-import { hasQueryFlag, queryParam } from "./utils/dom";
+import {
+  broadcastConfig,
+  PAGE_ROLE,
+  requestConfig,
+  runSyncCommand,
+} from "./remote/sync";
+import { hasQueryFlag } from "./utils/dom";
 
 const OUTPUT_MODE = hasQueryFlag("output");
 
@@ -25,12 +31,6 @@ function EffectsPage() {
   const { constraints, error, selectCamera } = useVideoConstraints();
   const [activeCameraId, setActiveCameraId] = useState<string | null>(null);
   const [debug, closeDebug] = useDebugToggle();
-
-  const preset = queryParam("preset");
-
-  useEffect(() => {
-    if (preset) applyPreset(preset);
-  }, [preset]);
 
   return (
     <main className={OUTPUT_MODE ? "app output" : "app"}>
@@ -52,6 +52,14 @@ function EffectsPage() {
 
 export default function App() {
   useRemoteCommand(runCommand);
-  useEffect(requestConfig, []);
-  return PAGE_ROLE === "control" ? <ControlPage /> : <EffectsPage />;
+  useEffect(() => {
+    if (URL_PRESET) broadcastConfig();
+    else requestConfig();
+  }, []);
+  return (
+    <>
+      {URL_PRESET_ERROR && <p className="preset-error">{URL_PRESET_ERROR}</p>}
+      {PAGE_ROLE === "control" ? <ControlPage /> : <EffectsPage />}
+    </>
+  );
 }
