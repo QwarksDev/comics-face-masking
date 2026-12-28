@@ -21,6 +21,12 @@ export function hasQueryFlag(name: string) {
   return new URLSearchParams(window.location.search).has(name);
 }
 
+export function setQueryParam(name: string, value: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.set(name, value);
+  window.history.replaceState(window.history.state, "", url);
+}
+
 export function queryParam(name: string) {
   return new URLSearchParams(window.location.search).get(name);
 }
