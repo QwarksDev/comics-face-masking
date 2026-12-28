@@ -27,6 +27,7 @@ src/
   remote/connections/      dev server and Cloudflare relay implementations
   remote/sync.ts           settings sync between the control page and outputs
   components/EffectsView/  hidden webcam + output canvas
+  components/CameraSelect/ camera picker shown in the debug panel
   components/ControlPage/  ?control page driving the OBS output
   gl/
     Renderer.ts            runs the pass stack and presents to the canvas
@@ -47,6 +48,8 @@ Pass settings live in `src/config/effects/`. Every `*.json` file there is a
 preset named after the file; `default.json` is loaded at startup. Press `D` (or
 open the page with `?debug`) to show the debug panel:
 
+- **Camera** switches the webcam. The choice is written to the page URL as
+  `camera=<name>`, so it survives a reload, and is not saved in presets.
 - **Preset** switches between the files; editing anything switches it to _Custom_.
 - **Zoom → Strength** is the face size relative to the image when zoomed (1 fills
   it); the zoom itself is toggled with `Z`, not saved in presets.
@@ -73,7 +76,7 @@ fitted to the window (combine with `?debug` if needed).
    rendering when hidden.
 4. Click **Start Virtual Camera**; other apps can now pick _OBS Virtual Camera_.
 
-OBS browser sources have no camera picker and use the system default. Add
+OBS browser sources use the system default camera. Add
 `camera=<name>` to pin a specific one, e.g.
 `http://localhost:5173/?output&camera=FaceTime`: the first camera whose name
 contains that text (case-insensitive) is used, and if none matches the page

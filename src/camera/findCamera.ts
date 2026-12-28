@@ -3,7 +3,7 @@ export interface CameraLookup {
   available: string[];
 }
 
-async function videoInputs() {
+export async function videoInputs() {
   const devices = await navigator.mediaDevices.enumerateDevices();
   return devices.filter((device) => device.kind === "videoinput");
 }
@@ -21,6 +21,7 @@ export async function findCamera(name: string): Promise<CameraLookup> {
   const query = name.toLowerCase();
   return {
     camera:
+      cameras.find((camera) => camera.label.toLowerCase() === query) ??
       cameras.find((camera) => camera.label.toLowerCase().includes(query)) ??
       null,
     available: cameras.map((camera) => camera.label),

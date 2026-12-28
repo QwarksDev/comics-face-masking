@@ -1,13 +1,17 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { findCamera } from "../camera/findCamera";
 import { VIDEO_CONSTRAINTS } from "../config/camera";
-import { queryParam } from "../utils/dom";
+import { queryParam, setQueryParam } from "../utils/dom";
 
 const CAMERA_NAME = queryParam("camera");
 
 interface VideoConstraintsState {
   constraints: MediaTrackConstraints | null;
   error: string | null;
+}
+
+export interface VideoConstraintsControl extends VideoConstraintsState {
+  selectCamera: (camera: MediaDeviceInfo) => void;
 }
 
 const LOOKING_UP: VideoConstraintsState = { constraints: null, error: null };
@@ -24,7 +28,7 @@ function forDevice(deviceId: string): MediaTrackConstraints {
   };
 }
 
-export function useVideoConstraints(): VideoConstraintsState {
+export function useVideoConstraints(): VideoConstraintsControl {
   const [state, setState] = useState(CAMERA_NAME ? LOOKING_UP : DEFAULT);
 
   useEffect(() => {
@@ -56,5 +60,10 @@ export function useVideoConstraints(): VideoConstraintsState {
     };
   }, []);
 
-  return state;
+  const selectCamera = useCallback((camera: MediaDeviceInfo) => {
+    setState({ constraints: forDevice(camera.deviceId), error: null });
+    if (camera.label) setQueryParam("camera", camera.label);
+  }, []);
+
+  return { ...state, selectCamera };
 }

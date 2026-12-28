@@ -35,6 +35,8 @@ export function useRenderLoop(
       if (
         video &&
         video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+        video.videoWidth > 0 &&
+        video.videoHeight > 0 &&
         video.currentTime !== lastVideoTime
       ) {
         lastVideoTime = video.currentTime;
